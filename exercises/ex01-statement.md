@@ -52,9 +52,9 @@ No comments.
 
 ## Date and version
 
-- **Name:** `[Student Name]`
-- **Student ID:** `[Student ID]`
-- **E-mail address:** `[University Email]`
+- **Name:** Javed
+- **Student ID:** *(omitted from public repository; included in private submission PDF)*
+- **E-mail address:** *(omitted from public repository; included in private submission PDF)*
 - **Date:** `2026-12-31`
 - **Version of the Learning Agreement that I read:** Course Learning Agreement released with Module 2 (Data Visualization 2026/27, Università di Milano-Bicocca)
 - **Link to my repository:** <https://github.com/JAVED1812116/dataviz-film-budgets> *(single link, identical across the PDF)*

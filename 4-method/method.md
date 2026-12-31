@@ -1,9 +1,9 @@
 # Methodology & Find Log — Film Budgets vs. Box Office Returns (2000–2025)
 
 > **Course:** Data Visualization 2026/27 · Università di Milano-Bicocca  
-> **Author:** `[Student Name]` (`[Student ID]` · `[University Email]`)  
+> **Author:** Javed *(student ID and university e-mail omitted from the public repository)*  
 > **Repository:** <https://github.com/JAVED1812116/dataviz-film-budgets> *(single link, identical across the final PDF)*  
-> **Current status:** Complete through **Phase 5 (Present)** — ready for instructor DRAFT submission (with personal placeholders `[Student Name]`, `[Student ID]`, `[University Email]` kept locally for privacy until upload).  
+> **Current status:** Complete through **Phase 5 (Present)** — ready for instructor DRAFT submission (student ID and university e-mail included only in the private Moodle PDF).  
 > **Last updated:** 2026-12-31
 
 ---

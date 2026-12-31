@@ -2,7 +2,7 @@
 
 Individual project work for **Data Visualization 2026/27**, Università di Milano-Bicocca.
 
-- **Author:** `[Student Name]` (`[Student ID]` · `[University Email]`) *(placeholders kept in repo for privacy; replace locally in private submission PDF)*
+- **Author:** Javed *(student ID and university e-mail omitted from the public repository; included in the private Moodle submission PDF)*
 - **Repository:** <https://github.com/JAVED1812116/dataviz-film-budgets> *(single link, identical across the final PDF)*
 - **Deliverable:** [`project-work.pdf`](project-work.pdf) *(built from [`project-work.html`](project-work.html), following the official `template-project-work-2026-27.pptx` sections, titles, and order)*
 - **Status:** Complete through **Phase 5 (Present)** — ready for **DRAFT** submission (after local placeholder replacement & browser verification)
@@ -59,4 +59,4 @@ python3 3-chart-data/charts_tests.py
 python3 3-chart-data/check_accessibility.py
 ```
 
-*Note:* To update `[Student Name]`, `[Student ID]`, and `[University Email]` locally before submission, edit them in `exercises/ex01-statement.md` and `project-work.html`, then re-print `project-work.pdf` via Google Chrome (`File → Print → Save as PDF`, Landscape, 16:9, Background Graphics enabled, Margins: None).
+*Privacy note:* Per the course template suggestion, the student ID and university e-mail are omitted from this public copy of `project-work.pdf` and `exercises/ex01-statement.md`, and included only in the private PDF uploaded to Moodle.
