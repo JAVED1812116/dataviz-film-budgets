@@ -1,0 +1,115 @@
+# Wikidata SPARQL query: Feature films (2000-2025) with USD budget,
+# worldwide USD box office, genres, and prequel/follow-up links (wdt:P155).
+#
+# Endpoint: https://query.wikidata.org/sparql
+# Licence:  CC0 1.0 Universal (structured data)
+#           https://www.wikidata.org/wiki/Wikidata:Licensing
+# Terms:    https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use
+#
+# Design notes:
+# - Filters strictly to films (wdt:P31 wd:Q11424) with USD (wd:Q4917) production
+#   budget (p:P2130) and USD worldwide (pq:P3005 wd:Q13780930) box office (p:P2142).
+# - Excludes DeprecatedRank statements; keeps all Normal/Preferred values separated
+#   by "|" so Phase 2 (Clean) can audit conflicts without silent data loss.
+# - Filters by earliest publication date year (2000-2025) in HAVING to avoid
+#   pulling in pre-2000 films because of later re-releases.
+# - Includes wdt:P2047 (duration), wdt:P495 (country of origin), and all wdt:P31
+#   types to support Phase 2 feature-film screening and bias assessment.
+
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX p: <http://www.wikidata.org/prop/>
+PREFIX psv: <http://www.wikidata.org/prop/statement/value/>
+PREFIX psn: <http://www.wikidata.org/prop/statement/value-normalized/>
+PREFIX pq: <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT
+  ?film
+  ?filmLabel
+  (MIN(?pubDate) AS ?firstReleaseDate)
+  (COUNT(DISTINCT ?pubDate) AS ?releaseDateCount)
+  (GROUP_CONCAT(DISTINCT STR(?budgetAmount); separator="|") AS ?budgetUsdValues)
+  (GROUP_CONCAT(DISTINCT STR(?boAmount); separator="|") AS ?boxOfficeWorldwideUsdValues)
+  (GROUP_CONCAT(DISTINCT ?genreLabel; separator="|") AS ?genres)
+  (GROUP_CONCAT(DISTINCT STR(?follows); separator="|") AS ?followsUris)
+  (GROUP_CONCAT(DISTINCT ?followsLabel; separator="|") AS ?followsLabels)
+  (GROUP_CONCAT(DISTINCT STR(?durationSec); separator="|") AS ?durationSeconds)
+  (GROUP_CONCAT(DISTINCT ?countryLabel; separator="|") AS ?countries)
+  (GROUP_CONCAT(DISTINCT ?instanceLabel; separator="|") AS ?instanceTypes)
+WHERE {
+  ?film wdt:P31 wd:Q11424 ;
+        wdt:P577 ?pubDate ;
+        p:P2130 ?budgetStmt ;
+        p:P2142 ?boStmt .
+
+  # Budget / cost (P2130) in US dollars (Q4917)
+  ?budgetStmt psv:P2130 ?budgetVal ;
+              wikibase:rank ?budgetRank .
+  FILTER(?budgetRank != wikibase:DeprecatedRank)
+  ?budgetVal wikibase:quantityAmount ?budgetAmount ;
+             wikibase:quantityUnit wd:Q4917 .
+
+  # Worldwide (P3005 = Q13780930) box office (P2142) in US dollars (Q4917)
+  ?boStmt pq:P3005 wd:Q13780930 ;
+          psv:P2142 ?boVal ;
+          wikibase:rank ?boRank .
+  FILTER(?boRank != wikibase:DeprecatedRank)
+  ?boVal wikibase:quantityAmount ?boAmount ;
+         wikibase:quantityUnit wd:Q4917 .
+
+  # English film title, falling back to Wikidata multilingual label ("mul")
+  OPTIONAL {
+    ?film rdfs:label ?filmLabelEn .
+    FILTER(LANG(?filmLabelEn) = "en")
+  }
+  OPTIONAL {
+    ?film rdfs:label ?filmLabelMul .
+    FILTER(LANG(?filmLabelMul) = "mul")
+  }
+  BIND(COALESCE(?filmLabelEn, ?filmLabelMul) AS ?filmLabel)
+
+  # Genre(s) (P136)
+  OPTIONAL {
+    ?film wdt:P136 ?genre .
+    ?genre rdfs:label ?genreLabel .
+    FILTER(LANG(?genreLabel) = "en")
+  }
+
+  # Follows / prequel link (P155), with "en" -> "mul" label fallback
+  OPTIONAL {
+    ?film wdt:P155 ?follows .
+    OPTIONAL {
+      ?follows rdfs:label ?followsLabelEn .
+      FILTER(LANG(?followsLabelEn) = "en")
+    }
+    OPTIONAL {
+      ?follows rdfs:label ?followsLabelMul .
+      FILTER(LANG(?followsLabelMul) = "mul")
+    }
+    BIND(COALESCE(?followsLabelEn, ?followsLabelMul) AS ?followsLabel)
+  }
+
+  # Normalized duration in seconds (P2047) for feature-film verification
+  OPTIONAL {
+    ?film p:P2047/psn:P2047/wikibase:quantityAmount ?durationSec .
+  }
+
+  # Country of origin (P495)
+  OPTIONAL {
+    ?film wdt:P495 ?country .
+    ?country rdfs:label ?countryLabel .
+    FILTER(LANG(?countryLabel) = "en")
+  }
+
+  # All instance-of types (P31) to inspect documentaries, short films, etc.
+  OPTIONAL {
+    ?film wdt:P31 ?inst .
+    ?inst rdfs:label ?instanceLabel .
+    FILTER(LANG(?instanceLabel) = "en")
+  }
+}
+GROUP BY ?film ?filmLabel
+HAVING(YEAR(MIN(?pubDate)) >= 2000 && YEAR(MIN(?pubDate)) <= 2025)
+ORDER BY ?firstReleaseDate ?film
