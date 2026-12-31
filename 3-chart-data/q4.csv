@@ -1,0 +1,3 @@
+group,films,median_budget_nominal_m,median_box_office_nominal_m,median_return,mean_return,pct_at_least_2x,films_adj,median_budget_2024_m,mean_budget_2024_m,median_box_office_2024_m,mean_box_office_2024_m,median_return_adj_sample
+Other films,519,43.0,120.6,2.84,4.9,65.7,516,61.23,91.05,173.69,327.61,2.84
+Follows another film (P155),190,120.0,395.7,3.96,4.55,83.68,189,173.62,171.01,563.96,696.64,3.97
