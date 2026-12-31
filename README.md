@@ -4,7 +4,7 @@ Individual project work for **Data Visualization 2026/27**, Università di Milan
 
 - **Author:** `[Student Name]` (`[Student ID]` · `[University Email]`)
 - **Repository:** <https://github.com/JAVED1812116/dataviz-film-budgets> *(single link, identical across the final PDF)*
-- **Current Phase:** **Phase 1 — Setup, Research Questions, Exercise 1, and Find Data** *(complete)*
+- **Current Phase:** **Phase 2 — Clean & Exercise 4** *(complete; ready for Phase 3 Analyze)*
 - **Planned Licence of this Work:** CC BY 4.0 *(compatible with Wikidata CC0 1.0 and World Bank CC BY 4.0; to be confirmed in Section 9 of the final PDF)*
 
 ---
@@ -14,10 +14,10 @@ Individual project work for **Data Visualization 2026/27**, Università di Milan
 | Path | Purpose | Phase 1 Status |
 |---|---|---|
 | [`1-raw-data/`](1-raw-data/) | Original, unchanged raw data and retrieval query (`films_query.sparql`, `films_raw.csv`, `us_cpi_raw.json`, `us_cpi.csv`) | Populated & verified (2026-12-31) |
-| [`2-transformations/`](2-transformations/) | Reproducible cleaning, merge, and analysis scripts/logs | Ready for Phase 2 (Clean) |
+| [`2-transformations/`](2-transformations/) | Reproducible cleaning script (`clean.py`), pre-filter snapshot (`films_v2_parsed.csv`), clean dataset (`films_clean.csv`, 709 films), and [`cleaning-log.md`](2-transformations/cleaning-log.md) | Phase 2 complete (2026-12-31) |
 | [`3-chart-data/`](3-chart-data/) | Final aggregated tables backing each chart in the PDF | Ready for Phases 3–4 |
 | [`4-method/`](4-method/) | Research questions, Find plan, licences, Terms of Use checks, and provenance (`method.md`) | Populated |
-| [`exercises/`](exercises/) | Course exercise evidence (`ex01-statement.md` completed) | Exercise 1 complete |
+| [`exercises/`](exercises/) | Course exercise evidence (`ex01-statement.md`, `ex04-cleaning-report.md`) | Exercises 1 & 4 complete |
 | [`ai-conversations/`](ai-conversations/) | Full exported AI conversation logs linked from Appendix A | Initialized with naming/privacy guide |
 
 ---
