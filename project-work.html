@@ -85,10 +85,7 @@
     border-top: 1px solid var(--line);
     padding-top: 5px;
   }
-  .footer a {
-    color: var(--blue);
-    text-decoration: none;
-  }
+
   .slide-num {
     font-weight: 700;
     color: var(--ink);
@@ -96,7 +93,15 @@
   /* Links & code */
   a {
     color: var(--blue);
-    text-decoration: none;
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 90, 168, 0.55);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
+  }
+  .footer a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 90, 168, 0.5);
   }
   code {
     font-family: "SF Mono", Menlo, Monaco, Consolas, monospace;
@@ -105,6 +110,14 @@
     padding: 1px 4px;
     border-radius: 3px;
     color: var(--ink);
+  }
+  a code {
+    color: var(--blue);
+    background: #EEF4FC;
+    text-decoration: underline;
+    text-decoration-color: rgba(30, 90, 168, 0.55);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
   }
   /* Cover slide */
   .cover {
@@ -410,7 +423,7 @@
     </p>
   </div>
   <div class="cover-img-card">
-    <img src="3-chart-data/q1_scatter.png" alt="Preview scatter plot of inflation-adjusted film budgets versus box office return multiples">
+    <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1_scatter.png" style="text-decoration:none; display:block;"><img src="3-chart-data/q1_scatter.png" alt="Preview scatter plot of inflation-adjusted film budgets versus box office return multiples"></a>
     <div class="cover-img-cap">Preview — Chart 1 (Q1): 705 feature films (2000–2024), constant 2024 USD. Tool: matplotlib 3.11.0.</div>
   </div>
   <div class="footer" style="border-top:none;">
@@ -462,10 +475,10 @@
 
   <div class="card mt-md" style="padding:10px 15px; font-size:10.5px;">
     <strong>How each question maps to the analysis:</strong>
-    Q1 is answered by Charts 1 &amp; 2 (<code>q1_scatter.png</code>, <code>q1_tiers.png</code>);
-    Q2 by Chart 3 (<code>q2_genres.png</code>);
-    Q3 by Charts 4 &amp; 5 (<code>q3_budget_2024.png</code>, <code>q3_returns.png</code>);
-    Q4 by Chart 6 (<code>q4_sequels.png</code>). All questions are answered in the same wording in Section 7.
+    Q1 is answered by Charts 1 &amp; 2 (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1_scatter.png"><code>q1_scatter.png</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1_tiers.png"><code>q1_tiers.png</code></a>);
+    Q2 by Chart 3 (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q2_genres.png"><code>q2_genres.png</code></a>);
+    Q3 by Charts 4 &amp; 5 (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q3_budget_2024.png"><code>q3_budget_2024.png</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q3_returns.png"><code>q3_returns.png</code></a>);
+    Q4 by Chart 6 (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q4_sequels.png"><code>q4_sequels.png</code></a>). All questions are answered in the same wording in Section 7.
     Documentation: <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/4-method/method.md"><code>4-method/method.md</code></a> · <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex08-how-my-research-questions-changed.md"><code>ex08</code></a>.
   </div>
 
@@ -487,7 +500,7 @@
       <h3>Dataset 1 · Wikidata Structured Film Data</h3>
       <ul class="clean">
         <li><strong>Publisher:</strong> Wikimedia Foundation / Wikidata contributors (crowd-maintained knowledge graph).</li>
-        <li><strong>File:</strong> <code>1-raw-data/films_raw.csv</code> (retrieved <strong>2026-12-31</strong> via <code>films_query.sparql</code>).</li>
+        <li><strong>File:</strong> <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/films_raw.csv"><code>1-raw-data/films_raw.csv</code></a> (retrieved <strong>2026-12-31</strong> via <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/films_query.sparql"><code>films_query.sparql</code></a>).</li>
         <li><strong>Measures &amp; scope:</strong> Films (<code>wd:Q11424</code>) with earliest release date (<code>P577</code>) in <strong>2000–2025</strong>, USD budget (<code>P2130</code>), and strictly <em>worldwide</em> USD box office (<code>P2142</code>, <code>pq:P3005 = Q13780930</code>).</li>
         <li><strong>Variables:</strong> URI/title (<code>en → mul</code> fallback), earliest date, budget, worldwide box office, genres (<code>P136</code>), follows/prequel link (<code>P155</code>), runtime (<code>P2047</code>), countries (<code>P495</code>), instance types (<code>P31</code>).</li>
         <li><strong>Size:</strong> <strong>710 unique film rows</strong> × 12 columns (709 kept after cleaning).</li>
@@ -497,7 +510,7 @@
       <h3>Dataset 2 · World Bank US CPI (<code>FP.CPI.TOTL</code>)</h3>
       <ul class="clean">
         <li><strong>Publisher:</strong> The World Bank (<em>World Development Indicators</em>), compiling <strong>IMF International Financial Statistics</strong>.</li>
-        <li><strong>Files:</strong> <code>1-raw-data/us_cpi_raw.json</code> &amp; <code>1-raw-data/us_cpi.csv</code> (API <code>lastupdated: 2026-12-16</code>).</li>
+        <li><strong>Files:</strong> <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/us_cpi_raw.json"><code>1-raw-data/us_cpi_raw.json</code></a> &amp; <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/us_cpi.csv"><code>1-raw-data/us_cpi.csv</code></a> (API <code>lastupdated: 2026-12-16</code>).</li>
         <li><strong>Measures &amp; scope:</strong> Annual US Consumer Price Index (<strong>2010 = 100</strong>), general prices of consumption goods and services, <strong>1960–2025</strong> (66 rows × 11 columns).</li>
         <li><strong>Part used:</strong> <code>year</code> and <code>cpi_value</code> for 2000–2024 (factor = <code>CPI_2024 ÷ CPI_year</code>, with <code>CPI_2024 = 143.857336</code>).</li>
         <li><strong>Missingness:</strong> Year <strong>2025 is <code>null</code></strong> in this release; not imputed.</li>
@@ -567,7 +580,7 @@
 
   <div class="grid-2" style="margin-bottom: 12px;">
     <div class="card">
-      <h3>Ordered cleaning steps (<code>clean.py</code>)</h3>
+      <h3>Ordered cleaning steps (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/clean.py"><code>clean.py</code></a>)</h3>
       <ul class="clean">
         <li><strong>Types &amp; conventions:</strong> Parsed ISO <code>firstReleaseDate</code> → integer <code>year</code> (2000–2025) &amp; <code>film_qid</code>; preserved raw columns.</li>
         <li><strong>Multi-value numeric conflicts:</strong> Resolved <strong>4 budgets</strong> (<em>Venom</em>, <em>Wandering Earth</em>, <em>New Mutants</em>, <em>Godzilla Minus One</em>) and <strong>2 box offices</strong> via neutral midpoint/median while saving min/max bounds.</li>
@@ -577,7 +590,7 @@
       </ul>
     </div>
     <div class="card">
-      <h3>Left-join merge with US CPI (<code>merge.py</code>)</h3>
+      <h3>Left-join merge with US CPI (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/merge.py"><code>merge.py</code></a>)</h3>
       <ul class="clean">
         <li><strong>Join key:</strong> integer release <code>year</code> (many-to-one left join, preserving all <strong>709 films</strong>).</li>
         <li><strong>Matched:</strong> <strong>705 / 709 (99.44%)</strong> release years <code>2000–2024</code> adjusted to constant <strong>2024 USD</strong> (base CPI = <code>143.857336</code>).</li>
@@ -643,7 +656,7 @@
       <ul class="clean" style="margin-top:8px;">
         <li><strong>Published by:</strong> The World Bank (<em>World Development Indicators</em>; underlying data: <strong>IMF International Financial Statistics</strong>).</li>
         <li><strong>Data page &amp; API:</strong> <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=US">https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=US</a><br>
-          API: <a href="https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL?format=json&amp;per_page=100"><code>api.worldbank.org/v2/.../FP.CPI.TOTL</code></a> (checked HTTP 200, updated <code>2026-12-16</code>).</li>
+          API: <a href="https://api.worldbank.org/v2/country/USA/indicator/FP.CPI.TOTL?format=json&amp;per_page=100"><code>api.worldbank.org/v2/.../FP.CPI.TOTL</code></a> (checked HTTP 200, updated <code style="white-space:nowrap;">2026-12-16</code>).</li>
         <li><strong>Licence:</strong> <strong>Creative Commons Attribution 4.0 International (CC BY 4.0)</strong>.<br>
           <a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></li>
         <li><strong>Terms of use for datasets:</strong> Checked (HTTP 200) — permits download, modification, redistribution, and visualization with attribution and Terms link.<br>
@@ -690,7 +703,7 @@
     <div class="card">
       <h3>Data collection, tools &amp; techniques</h3>
       <ul class="clean">
-        <li><strong>Collection:</strong> Live HTTP queries on <strong>2026-12-31</strong> via <code>curl</code> (Wikidata SPARQL endpoint with descriptive <code>User-Agent</code> + World Bank API v2 JSON). Exact SHA-256 checksums saved in <code>4-method/method.md</code>.</li>
+        <li><strong>Collection:</strong> Live HTTP queries on <strong>2026-12-31</strong> via <code>curl</code> (Wikidata SPARQL endpoint with descriptive <code>User-Agent</code> + World Bank API v2 JSON). Exact SHA-256 checksums saved in <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/4-method/method.md"><code>4-method/method.md</code></a>.</li>
         <li><strong>Environment &amp; versions:</strong> Python 3 · <code>pandas 3.0.3</code> · <code>numpy 2.4.6</code> · <code>scipy 1.18.0</code> · <code>matplotlib 3.11.0</code> · <code>Plotly 6.7.0</code> (+ <code>kaleido</code>).</li>
         <li><strong>Transformations in order:</strong> (1) Parse dates/QIDs → (2) Resolve multi-value numbers by midpoint/median → (3) Save v2 snapshot &amp; remove 1 short film → (4) Flag outliers &amp; verify 0 duplicates → (5) Left-join World Bank CPI on <code>year</code> → (6) Compute 2024-USD series &amp; group summaries.</li>
         <li><strong>Analytical techniques:</strong> Descriptive stats (both <strong>median and mean</strong> due to skew), Spearman rank &amp; log–log Pearson correlations, sensitivity checks (excl. &lt;$100k &amp; extreme outliers), multi-label genre aggregation (≥30 films), Mann–Whitney <em>U</em> test, WCAG 2.x contrast &amp; Machado et al. (2009) CVD simulation.</li>
@@ -701,12 +714,12 @@
       <table>
         <thead><tr><th>Folder</th><th>Contents</th></tr></thead>
         <tbody>
-          <tr><td><code>1-raw-data/</code></td><td>Unchanged originals: <code>films_query.sparql</code>, <code>films_raw.csv</code>, <code>us_cpi_raw.json</code>, <code>us_cpi.csv</code></td></tr>
-          <tr><td><code>2-transformations/</code></td><td><code>clean.py</code>, <code>films_v2_parsed.csv</code>, <code>films_clean.csv</code>, <code>cleaning-log.md</code>, <code>merge.py</code>, <code>films_merged.csv</code></td></tr>
-          <tr><td><code>3-chart-data/</code></td><td><code>analysis.py</code>, <code>q1–q4.csv</code>, <code>q_summary.csv</code>, chart scripts, 6 PNGs, <code>tests/</code>, <code>check_accessibility.py</code></td></tr>
-          <tr><td><code>4-method/</code></td><td>Full Find plan, licences, pipeline &amp; checksums (<code>method.md</code>)</td></tr>
-          <tr><td><code>exercises/</code></td><td>Mandatory (<code>ex01, ex04, ex07, ex11</code>) &amp; optional (<code>ex06, ex08, ex10</code>)</td></tr>
-          <tr><td><code>ai-conversations/</code></td><td>5 phase-by-phase English AI exports linked from Appendix A</td></tr>
+          <tr><td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/1-raw-data"><code>1-raw-data/</code></a></td><td>Unchanged originals: <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/films_query.sparql"><code>films_query.sparql</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/films_raw.csv"><code>films_raw.csv</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/us_cpi_raw.json"><code>us_cpi_raw.json</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/us_cpi.csv"><code>us_cpi.csv</code></a></td></tr>
+          <tr><td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/2-transformations"><code>2-transformations/</code></a></td><td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/clean.py"><code>clean.py</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/films_v2_parsed.csv"><code>films_v2_parsed.csv</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/films_clean.csv"><code>films_clean.csv</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/cleaning-log.md"><code>cleaning-log.md</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/merge.py"><code>merge.py</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/films_merged.csv"><code>films_merged.csv</code></a></td></tr>
+          <tr><td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/3-chart-data"><code>3-chart-data/</code></a></td><td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/analysis.py"><code>analysis.py</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/3-chart-data"><code>q1–q4.csv</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q_summary.csv"><code>q_summary.csv</code></a>, chart scripts, 6 PNGs, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/3-chart-data/tests"><code>tests/</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/check_accessibility.py"><code>check_accessibility.py</code></a></td></tr>
+          <tr><td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/4-method"><code>4-method/</code></a></td><td>Full Find plan, licences, pipeline &amp; checksums (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/4-method/method.md"><code>method.md</code></a>)</td></tr>
+          <tr><td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/exercises"><code>exercises/</code></a></td><td>Mandatory (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex01-statement.md"><code>ex01</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex04-cleaning-report.md"><code>ex04</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex07-tool-tests.md"><code>ex07</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex11-accessibility.md"><code>ex11</code></a>) &amp; optional (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex06-merge-log.md"><code>ex06</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex08-how-my-research-questions-changed.md"><code>ex08</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex10-communication-plan.md"><code>ex10</code></a>)</td></tr>
+          <tr><td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/ai-conversations"><code>ai-conversations/</code></a></td><td>5 phase-by-phase English AI exports linked from Appendix A</td></tr>
         </tbody>
       </table>
     </div>
@@ -717,34 +730,34 @@
     <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:10px; margin-top:8px; font-size:9.8px;">
       <div style="background:#FFF; border:1px solid var(--line); border-radius:4px; padding:8px;">
         <strong>1. Raw films CSV</strong><br>
-        <code>films_raw.csv</code><br>
+        <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/films_raw.csv"><code>films_raw.csv</code></a><br>
         Date: <code>2017-01-24</code><br>
         Budget: <code>$4,500,000</code><br>
         Gross: <code>$255,745,157</code>
       </div>
       <div style="background:#FFF; border:1px solid var(--line); border-radius:4px; padding:8px;">
         <strong>2. Cleaning step</strong><br>
-        <code>clean.py → films_clean.csv</code><br>
+        <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/clean.py"><code>clean.py</code></a> → <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/films_clean.csv"><code>films_clean.csv</code></a><br>
         <code>year = 2017</code><br>
         <code>return_ratio =</code><br>
         <code>255,745,157 ÷ 4,500,000 = <strong>56.83×</strong></code>
       </div>
       <div style="background:#FFF; border:1px solid var(--line); border-radius:4px; padding:8px;">
         <strong>3. Raw CPI CSV</strong><br>
-        <code>us_cpi.csv</code><br>
+        <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/1-raw-data/us_cpi.csv"><code>us_cpi.csv</code></a><br>
         2017: <code>112.411557302307</code><br>
         2024: <code>143.857336014607</code>
       </div>
       <div style="background:#FFF; border:1px solid var(--line); border-radius:4px; padding:8px;">
         <strong>4. CPI merge</strong><br>
-        <code>merge.py → films_merged.csv</code><br>
+        <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/merge.py"><code>merge.py</code></a> → <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/films_merged.csv"><code>films_merged.csv</code></a><br>
         <code>$4.5M × (143.857 ÷ 112.412)</code><br>
         <code>= <strong>$5,758,820.78</strong></code> (<code>$5.76M</code>)
       </div>
       <div style="background:#FFF; border:1px solid var(--line); border-radius:4px; padding:8px;">
         <strong>5. Chart &amp; PDF</strong><br>
-        <code>analysis.py → q1.csv</code><br>
-        <code>q1_scatter.png</code><br>
+        <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/analysis.py"><code>analysis.py</code></a> → <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1.csv"><code>q1.csv</code></a><br>
+        <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1_scatter.png"><code>q1_scatter.png</code></a><br>
         Labeled ochre diamond:<br>
         <strong>Get Out (2017) · 57×</strong>
       </div>
@@ -763,7 +776,7 @@
 <section class="slide">
   <div class="topbar">
     <div class="section-title">5 · Findings</div>
-    <div class="section-sub">Key quantitative results from <code>3-chart-data/analysis.py</code> (each linked to Q1–Q4)</div>
+    <div class="section-sub">Key quantitative results from <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/analysis.py"><code>3-chart-data/analysis.py</code></a> (each linked to Q1–Q4)</div>
   </div>
 
   <div class="kpi-row">
@@ -789,32 +802,32 @@
     <div class="card card-accent">
       <h3><span class="badge">Finding 1</span> Scale grows; efficiency per dollar does not</h3>
       <p>Inflation-adjusted budgets strongly track total worldwide gross (<strong>Spearman ρ = 0.82</strong>, log–log Pearson <em>r</em> = 0.80), yet show <strong>no meaningful link with return multiple</strong> (<strong>ρ = 0.03, p = 0.40</strong>; log–log <em>r</em> = −0.002). Excluding &lt;$100k budgets (ρ = 0.04) or extreme outliers (ρ = 0.04) leaves the result unchanged.</p>
-      <p class="small muted mt-sm"><strong>Answers: Q1</strong> · From: <code>analysis.py</code> correlations &amp; sensitivity checks (<code>n = 705</code>).</p>
+      <p class="small muted mt-sm"><strong>Answers: Q1</strong> · From: <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/analysis.py"><code>analysis.py</code></a> correlations &amp; sensitivity checks (<code>n = 705</code>).</p>
     </div>
 
     <div class="card card-accent">
       <h3><span class="badge">Finding 2</span> Budget tiers split upside skew from hit rate</h3>
       <p>Films under <strong>$15M</strong> (2024 USD, <em>n</em> = 101) post the lowest median return (<strong>2.52×</strong>) yet the highest mean (<strong>9.57×</strong>, driven by breakouts like <em>Super Size Me</em> at 317.63×). Films over <strong>$120M</strong> (<em>n</em> = 277) reach ≥2× most reliably (<strong>79.4%</strong> vs. 61.4% under $15M) with a 3.33× median.</p>
-      <p class="small muted mt-sm"><strong>Answers: Q1</strong> · From: constant-2024-USD budget-tier summary (<code>q1.csv</code>).</p>
+      <p class="small muted mt-sm"><strong>Answers: Q1</strong> · From: constant-2024-USD budget-tier summary (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1.csv"><code>q1.csv</code></a>).</p>
     </div>
 
     <div class="card">
       <h3><span class="badge">Finding 3</span> Mid-budget genres top median returns</h3>
       <p>Across 18 overlapping genres (≥30 films), <strong>romance (4.39×, <em>n</em>=40)</strong>, <strong>mystery (3.93×, <em>n</em>=64)</strong>, and <strong>crime thriller (3.68×, <em>n</em>=33)</strong> lead median returns — followed by horror (3.59×, mean 5.97×). Dystopian (2.67×), war (2.84×), and family (2.90×) sit lowest.</p>
-      <p class="small muted mt-sm"><strong>Answers: Q2</strong> · From: multi-label genre aggregation (<code>q2.csv</code>, <code>n = 709</code>).</p>
+      <p class="small muted mt-sm"><strong>Answers: Q2</strong> · From: multi-label genre aggregation (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q2.csv"><code>q2.csv</code></a>, <code>n = 709</code>).</p>
     </div>
 
     <div class="card">
       <h3><span class="badge">Finding 4</span> 2010s peaked; no steady budget rise</h3>
       <p>Median constant-2024-USD budgets swing widely from <strong>$37.82M (2007)</strong> to <strong>$145.58M (2015)</strong> (decade medians: 2000–09 $71.89M; 2010–19 $91.06M; 2020–24 $80.39M). Median returns peaked in the 2010s (<strong>3.68×</strong>; high <strong>4.35× in 2011</strong>) and fell sharply to <strong>0.78× in 2020</strong> (<em>n</em> = 10).</p>
-      <p class="small muted mt-sm"><strong>Answers: Q3</strong> · From: yearly CPI-adjusted &amp; nominal tables (<code>q3.csv</code>).</p>
+      <p class="small muted mt-sm"><strong>Answers: Q3</strong> · From: yearly CPI-adjusted &amp; nominal tables (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q3.csv"><code>q3.csv</code></a>).</p>
     </div>
   </div>
 
   <div class="card card-ochre mt-md">
     <h3><span class="badge badge-ochre">Finding 5</span> Follow-ups lead on median return — yet outliers invert the mean</h3>
     <p>Films with a Wikidata <code>wdt:P155</code> predecessor link (<em>n</em> = 190, median 2024-USD budget <strong>$173.62M</strong>) earn a <strong>39% higher median return</strong> than other films (<strong>3.96× vs. 2.84×</strong>; Mann–Whitney <em>U</em> = 60,279, <em>p</em> = 5.55 × 10⁻⁶) and clear ≥2× far more often (<strong>83.7% vs. 65.7%</strong>). Yet their <em>mean</em> return is <strong>lower</strong> (<strong>4.55× vs. 4.90×</strong>) because extreme breakout outliers skew the "other" group — proving why reporting mean alone misleads.</p>
-    <p class="small muted mt-sm"><strong>Answers: Q4</strong> · From: <code>wdt:P155</code> comparison &amp; Mann–Whitney <em>U</em> test (<code>q4.csv</code>, <code>q_summary.csv</code>).</p>
+    <p class="small muted mt-sm"><strong>Answers: Q4</strong> · From: <code>wdt:P155</code> comparison &amp; Mann–Whitney <em>U</em> test (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q4.csv"><code>q4.csv</code></a>, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q_summary.csv"><code>q_summary.csv</code></a>).</p>
   </div>
 
   <div class="footer">
@@ -831,10 +844,10 @@
   </div>
   <div class="chart-headline">Bigger inflation-adjusted budgets do not raise return multiples</div>
   <div class="chart-wrap">
-    <img src="3-chart-data/q1_scatter.png" alt="Log-log scatter plot of constant-2024-USD production budget versus box office return multiple for 705 films (2000-2024).">
+    <a href=\"https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1_scatter.png\" style=\"display:flex; justify-content:center; align-items:center; width:100%; height:100%; text-decoration:none;\"><img src="3-chart-data/q1_scatter.png" alt="Log-log scatter plot of constant-2024-USD production budget versus box office return multiple for 705 films (2000-2024)."></a>
   </div>
   <div class="chart-source-line">
-    <strong>Data:</strong> Wikidata (CC0 1.0); World Bank US CPI <code>FP.CPI.TOTL</code> (CC BY 4.0), own calculation. <strong>Chart made with:</strong> <code>matplotlib 3.11.0</code>. · <strong>File:</strong> <code>3-chart-data/q1_scatter.png</code>
+    <strong>Data:</strong> Wikidata (CC0 1.0); World Bank US CPI <code>FP.CPI.TOTL</code> (CC BY 4.0), own calculation. <strong>Chart made with:</strong> <code>matplotlib 3.11.0</code>. · <strong>File:</strong> <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1_scatter.png"><code>3-chart-data/q1_scatter.png</code></a>
   </div>
   <div class="chart-meta-grid">
     <div class="chart-box">
@@ -860,10 +873,10 @@
   </div>
   <div class="chart-headline">Low-budget films chase rare hits; $120M+ films clear 2× most often</div>
   <div class="chart-wrap">
-    <img src="3-chart-data/q1_tiers.png" alt="Two-panel bar chart comparing median vs. mean return multiples and share reaching at least 2x across four constant-2024-USD budget tiers.">
+    <a href=\"https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1_tiers.png\" style=\"display:flex; justify-content:center; align-items:center; width:100%; height:100%; text-decoration:none;\"><img src="3-chart-data/q1_tiers.png" alt="Two-panel bar chart comparing median vs. mean return multiples and share reaching at least 2x across four constant-2024-USD budget tiers."></a>
   </div>
   <div class="chart-source-line">
-    <strong>Data:</strong> Wikidata (CC0 1.0); World Bank US CPI <code>FP.CPI.TOTL</code> (CC BY 4.0), own calculation. <strong>Chart made with:</strong> <code>Plotly 6.7.0</code>. · <strong>File:</strong> <code>3-chart-data/q1_tiers.png</code>
+    <strong>Data:</strong> Wikidata (CC0 1.0); World Bank US CPI <code>FP.CPI.TOTL</code> (CC BY 4.0), own calculation. <strong>Chart made with:</strong> <code>Plotly 6.7.0</code>. · <strong>File:</strong> <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q1_tiers.png"><code>3-chart-data/q1_tiers.png</code></a>
   </div>
   <div class="chart-meta-grid">
     <div class="chart-box">
@@ -889,10 +902,10 @@
   </div>
   <div class="chart-headline">Romance, mystery, and crime thriller lead median returns per dollar</div>
   <div class="chart-wrap">
-    <img src="3-chart-data/q2_genres.png" alt="Horizontal sorted bar chart of median return multiples across 18 Wikidata film genres with at least 30 films.">
+    <a href=\"https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q2_genres.png\" style=\"display:flex; justify-content:center; align-items:center; width:100%; height:100%; text-decoration:none;\"><img src="3-chart-data/q2_genres.png" alt="Horizontal sorted bar chart of median return multiples across 18 Wikidata film genres with at least 30 films."></a>
   </div>
   <div class="chart-source-line">
-    <strong>Data:</strong> Wikidata (CC0 1.0). <strong>Chart made with:</strong> <code>Plotly 6.7.0</code>. · <strong>File:</strong> <code>3-chart-data/q2_genres.png</code>
+    <strong>Data:</strong> Wikidata (CC0 1.0). <strong>Chart made with:</strong> <code>Plotly 6.7.0</code>. · <strong>File:</strong> <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q2_genres.png"><code>3-chart-data/q2_genres.png</code></a>
   </div>
   <div class="chart-meta-grid">
     <div class="chart-box">
@@ -918,10 +931,10 @@
   </div>
   <div class="chart-headline">Constant-dollar median budgets swing sharply with no steady rise</div>
   <div class="chart-wrap">
-    <img src="3-chart-data/q3_budget_2024.png" alt="Line chart of annual median production budgets in constant 2024 USD from 2000 to 2024, with 2025 shaded as missing CPI.">
+    <a href=\"https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q3_budget_2024.png\" style=\"display:flex; justify-content:center; align-items:center; width:100%; height:100%; text-decoration:none;\"><img src="3-chart-data/q3_budget_2024.png" alt="Line chart of annual median production budgets in constant 2024 USD from 2000 to 2024, with 2025 shaded as missing CPI."></a>
   </div>
   <div class="chart-source-line">
-    <strong>Data:</strong> Wikidata (CC0 1.0); World Bank US CPI <code>FP.CPI.TOTL</code> (CC BY 4.0, updated 2026-12-16), own calculation. <strong>Chart made with:</strong> <code>matplotlib 3.11.0</code>. · <strong>File:</strong> <code>3-chart-data/q3_budget_2024.png</code>
+    <strong>Data:</strong> Wikidata (CC0 1.0); World Bank US CPI <code>FP.CPI.TOTL</code> (CC BY 4.0, updated 2026-12-16), own calculation. <strong>Chart made with:</strong> <code>matplotlib 3.11.0</code>. · <strong>File:</strong> <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q3_budget_2024.png"><code>3-chart-data/q3_budget_2024.png</code></a>
   </div>
   <div class="chart-meta-grid">
     <div class="chart-box">
@@ -947,10 +960,10 @@
   </div>
   <div class="chart-headline">Median returns peaked in the 2010s before dropping in 2020</div>
   <div class="chart-wrap">
-    <img src="3-chart-data/q3_returns.png" alt="Line chart of annual median return multiples from 2000 to 2025 with decade medians and hollow markers for low-sample years.">
+    <a href=\"https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q3_returns.png\" style=\"display:flex; justify-content:center; align-items:center; width:100%; height:100%; text-decoration:none;\"><img src="3-chart-data/q3_returns.png" alt="Line chart of annual median return multiples from 2000 to 2025 with decade medians and hollow markers for low-sample years."></a>
   </div>
   <div class="chart-source-line">
-    <strong>Data:</strong> Wikidata (CC0 1.0). <strong>Chart made with:</strong> <code>matplotlib 3.11.0</code>. · <strong>File:</strong> <code>3-chart-data/q3_returns.png</code>
+    <strong>Data:</strong> Wikidata (CC0 1.0). <strong>Chart made with:</strong> <code>matplotlib 3.11.0</code>. · <strong>File:</strong> <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q3_returns.png"><code>3-chart-data/q3_returns.png</code></a>
   </div>
   <div class="chart-meta-grid">
     <div class="chart-box">
@@ -976,10 +989,10 @@
   </div>
   <div class="chart-headline">Follow-ups beat other films on median return — outliers invert the mean</div>
   <div class="chart-wrap">
-    <img src="3-chart-data/q4_sequels.png" alt="Two-panel bar chart comparing Wikidata P155 follow-up films against other films on median return, mean return, and share clearing 2x.">
+    <a href=\"https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q4_sequels.png\" style=\"display:flex; justify-content:center; align-items:center; width:100%; height:100%; text-decoration:none;\"><img src="3-chart-data/q4_sequels.png" alt="Two-panel bar chart comparing Wikidata P155 follow-up films against other films on median return, mean return, and share clearing 2x."></a>
   </div>
   <div class="chart-source-line">
-    <strong>Data:</strong> Wikidata (CC0 1.0); World Bank US CPI <code>FP.CPI.TOTL</code> (CC BY 4.0) for budget medians only. <strong>Chart made with:</strong> <code>Plotly 6.7.0</code>. · <strong>File:</strong> <code>3-chart-data/q4_sequels.png</code>
+    <strong>Data:</strong> Wikidata (CC0 1.0); World Bank US CPI <code>FP.CPI.TOTL</code> (CC BY 4.0) for budget medians only. <strong>Chart made with:</strong> <code>Plotly 6.7.0</code>. · <strong>File:</strong> <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/q4_sequels.png"><code>3-chart-data/q4_sequels.png</code></a>
   </div>
   <div class="chart-meta-grid">
     <div class="chart-box">
@@ -1033,7 +1046,7 @@
     <div class="card">
       <h3>What next</h3>
       <ul class="clean">
-        <li><strong>Update 2025 CPI:</strong> Re-run <code>merge.py</code> and <code>analysis.py</code> once World Bank publishes 2025 <code>FP.CPI.TOTL</code>.</li>
+        <li><strong>Update 2025 CPI:</strong> Re-run <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/merge.py"><code>merge.py</code></a> and <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/analysis.py"><code>analysis.py</code></a> once World Bank publishes 2025 <code>FP.CPI.TOTL</code>.</li>
         <li><strong>Check primary references:</strong> Manually audit the 4 multi-budget and 2 multi-gross Wikidata citations and compare against studio filings where publicly released.</li>
         <li><strong>Add release-window metadata:</strong> Tag streaming-first theatrical releases (e.g., Netflix, Apple) separately from wide theatrical releases so they are not misread as box-office flops.</li>
         <li><strong>Compare other open deflators &amp; portals:</strong> Test cinema-specific price indices or national film-agency open datasets (e.g., European Audiovisual Observatory) for non-US cinema.</li>
@@ -1086,7 +1099,7 @@
         <td><strong>7 · Tests with several tools and libraries</strong></td>
         <td><span class="badge">mandatory</span></td>
         <td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex07-tool-tests.md"><code>exercises/ex07-tool-tests.md</code></a></td>
-        <td>10 tests: SVG sketch, 3 dropped anti-pattern tests (<code>tests/</code>), 6 kept across 2 tools</td>
+        <td>10 tests: SVG sketch, 3 dropped anti-pattern tests (<a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/3-chart-data/tests"><code>tests/</code></a>), 6 kept across 2 tools</td>
       </tr>
       <tr>
         <td><strong>8 · How your research questions changed</strong></td>
@@ -1112,7 +1125,7 @@
   <div class="grid-2 mt-md">
     <div class="card card-accent">
       <h3>Mandatory requirement check</h3>
-      <p><strong>4 / 4 mandatory exercises complete:</strong> Exercises <strong>1, 4, 7, and 11</strong> each have complete evidence files inside <code>exercises/</code>, linked directly from this table and backed by executable Python scripts in <code>2-transformations/</code> and <code>3-chart-data/</code>.</p>
+      <p><strong>4 / 4 mandatory exercises complete:</strong> Exercises <strong>1, 4, 7, and 11</strong> each have complete evidence files inside <a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/exercises"><code>exercises/</code></a>, linked directly from this table and backed by executable Python scripts in <a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/2-transformations"><code>2-transformations/</code></a> and <a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/3-chart-data"><code>3-chart-data/</code></a>.</p>
     </div>
     <div class="card">
       <h3>Optional bonus exercises included</h3>
@@ -1173,7 +1186,7 @@
 <section class="slide">
   <div class="topbar">
     <div class="section-title">A · Generative AI Usage <span class="muted" style="font-weight:400; font-size:14px;">(Appendix A · mandatory)</span></div>
-    <div class="section-sub">Every consequential AI interaction declared, verified independently, and linked to exports in <code>ai-conversations/</code></div>
+    <div class="section-sub">Every consequential AI interaction declared, verified independently, and linked to exports in <a href="https://github.com/JAVED1812116/dataviz-film-budgets/tree/main/ai-conversations"><code>ai-conversations/</code></a></div>
   </div>
 
   <table class="appendix-table">
@@ -1190,34 +1203,34 @@
       <tr>
         <td><strong>1 · Find</strong><br>2026-12-31</td>
         <td>Antigravity (Gemini)<br><em>Allowed:</em> review course rules, draft Q1–Q4, Exercise 1, SPARQL query, locate World Bank CPI &amp; Terms URLs</td>
-        <td>Phase 1 prompt requesting fresh repo setup, <code>ex01-statement.md</code>, Wikidata SPARQL query, and World Bank <code>FP.CPI.TOTL</code> retrieval (no personal data shared). <em>2 query iterations</em> (switched <code>Q24869</code>→<code>Q11424</code>; added <code>en→mul</code> fallback).</td>
-        <td><strong>Verification:</strong> Checked live HTTP 200 responses for licensing/Terms pages, SHA-256 checksums, row counts (710 films, 66 CPI rows), and 0 missing titles. <em>Note:</em> <code>data.worldbank.org</code> page gave HTTP 403 to curl (to re-check in browser).<br><strong>Outcome: modified</strong> — adjusted SPARQL after 0-row &amp; missing-label tests; kept verified raw snapshots.</td>
+        <td>Phase 1 prompt requesting fresh repo setup, <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex01-statement.md"><code>ex01-statement.md</code></a>, Wikidata SPARQL query, and World Bank <code>FP.CPI.TOTL</code> retrieval (no personal data shared). <em>2 query iterations</em> (switched <code>Q24869</code>→<code>Q11424</code>; added <code>en→mul</code> fallback).</td>
+        <td><strong>Verification:</strong> Checked live HTTP 200 responses for licensing/Terms pages, SHA-256 checksums, row counts (710 films, 66 CPI rows), and 0 missing titles. <em>Note:</em> <a href="https://data.worldbank.org/indicator/FP.CPI.TOTL?locations=US"><code>data.worldbank.org</code></a> page gave HTTP 403 to curl (to re-check in browser).<br><strong>Outcome: modified</strong> — adjusted SPARQL after 0-row &amp; missing-label tests; kept verified raw snapshots.</td>
         <td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/ai-conversations/2026-12-31-phase1-find-and-setup.md"><code>2026-12-31-phase1-find-and-setup.md</code></a></td>
       </tr>
       <tr>
         <td><strong>2 · Clean</strong><br>2026-12-31</td>
-        <td>Antigravity (Gemini)<br><em>Allowed / Encouraged:</em> audit raw CSVs, write <code>clean.py</code>, document <code>cleaning-log.md</code> &amp; Exercise 4</td>
-        <td>Request to push Phase 1 (noreply git author, no co-author) and execute Phase 2 cleaning strictly following Module 5 &amp; <code>ex04</code> template (raw files untouched; outliers flagged, not deleted). <em>2 iterations</em> (syntax &amp; count verification).</td>
-        <td><strong>Verification:</strong> Executed <code>clean.py</code>; reconciled exact sums (−$120.0M budget, −$472.7M box office), confirmed 0 duplicates, checked 628/709 US count and 657/709 multi-genre count.<br><strong>Outcome: modified</strong> — corrected draft text slip (629→628 US films) and saved v2 snapshot before removing 1 short film.</td>
+        <td>Antigravity (Gemini)<br><em>Allowed / Encouraged:</em> audit raw CSVs, write <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/clean.py"><code>clean.py</code></a>, document <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/cleaning-log.md"><code>cleaning-log.md</code></a> &amp; Exercise 4</td>
+        <td>Request to push Phase 1 (noreply git author, no co-author) and execute Phase 2 cleaning strictly following Module 5 &amp; <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex04-cleaning-report.md"><code>ex04</code></a> template (raw files untouched; outliers flagged, not deleted). <em>2 iterations</em> (syntax &amp; count verification).</td>
+        <td><strong>Verification:</strong> Executed <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/clean.py"><code>clean.py</code></a>; reconciled exact sums (−$120.0M budget, −$472.7M box office), confirmed 0 duplicates, checked 628/709 US count and 657/709 multi-genre count.<br><strong>Outcome: modified</strong> — corrected draft text slip (629→628 US films) and saved v2 snapshot before removing 1 short film.</td>
         <td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/ai-conversations/2026-12-31-phase2-clean-ex04.md"><code>2026-12-31-phase2-clean-ex04.md</code></a></td>
       </tr>
       <tr>
         <td><strong>3 · Analyze</strong><br>2026-12-31</td>
-        <td>Antigravity (Gemini)<br><em>Allowed / Encouraged:</em> write <code>merge.py</code> &amp; <code>analysis.py</code>, draft <code>ex06</code> &amp; <code>ex08</code>; frame scale vs. efficiency</td>
+        <td>Antigravity (Gemini)<br><em>Allowed / Encouraged:</em> write <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/2-transformations/merge.py"><code>merge.py</code></a> &amp; <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/analysis.py"><code>analysis.py</code></a>, draft <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex06-merge-log.md"><code>ex06</code></a> &amp; <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex08-how-my-research-questions-changed.md"><code>ex08</code></a>; frame scale vs. efficiency</td>
         <td>Consolidated request to complete Phases 3–5 cleanly and push. Script built left-join CPI merge, Q1–Q4 tables, Spearman/Pearson tests, sensitivity checks, and Mann–Whitney <em>U</em>. <em>1 main pass</em>.</td>
         <td><strong>Verification:</strong> Ran both scripts locally; checked 709→709 join (705 matched, 4 unmatched in 2025), invariance diff <code>7.11e-15</code>, and spot-checked all cited numbers against CSVs (no unverified AI-computed numbers used).<br><strong>Outcome: accepted</strong> — every figure reproduced verbatim from Python output.</td>
         <td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/ai-conversations/2026-12-31-phase3-analyze-ex06-ex08.md"><code>2026-12-31-phase3-analyze-ex06-ex08.md</code></a></td>
       </tr>
       <tr>
         <td><strong>4 · Visualize</strong><br>2026-12-31</td>
-        <td>Antigravity (Gemini)<br><em>Allowed / Encouraged:</em> write <code>matplotlib</code>, <code>Plotly</code>, dropped-test &amp; WCAG/CVD scripts; draft <code>ex07</code> &amp; <code>ex11</code> alt texts</td>
+        <td>Antigravity (Gemini)<br><em>Allowed / Encouraged:</em> write <code>matplotlib</code>, <code>Plotly</code>, dropped-test &amp; WCAG/CVD scripts; draft <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex07-tool-tests.md"><code>ex07</code></a> &amp; <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex11-accessibility.md"><code>ex11</code></a> alt texts</td>
         <td>Generate 6 accessible charts across 2 local Python tools plus SVG sketch &amp; 3 dropped tests; audit WCAG 2.x contrast &amp; Machado CVD simulations. <em>3 visual/contrast iterations</em>.</td>
-        <td><strong>Verification:</strong> Visually inspected every PNG &amp; dropped test; ran <code>check_accessibility.py</code>; cross-checked alt-text figures against CSVs.<br><strong>Outcome: modified</strong> — darkened ochre <code>#A66E10→#8A5A08</code> (4.32:1→5.92:1 for small text), moved legends above frames, added white halos, and shifted <em>Get Out</em> / <em>Greek Wedding</em> labels to clear overlaps.</td>
+        <td><strong>Verification:</strong> Visually inspected every PNG &amp; dropped test; ran <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/3-chart-data/check_accessibility.py"><code>check_accessibility.py</code></a>; cross-checked alt-text figures against CSVs.<br><strong>Outcome: modified</strong> — darkened ochre <code>#A66E10→#8A5A08</code> (4.32:1→5.92:1 for small text), moved legends above frames, added white halos, and shifted <em>Get Out</em> / <em>Greek Wedding</em> labels to clear overlaps.</td>
         <td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/ai-conversations/2026-12-31-phase4-visualize-ex07-ex11.md"><code>2026-12-31-phase4-visualize-ex07-ex11.md</code></a></td>
       </tr>
       <tr>
         <td><strong>5 · Present</strong><br>2026-12-31</td>
-        <td>Antigravity (Gemini)<br><em>Allowed / Encouraged:</em> draft <code>ex10</code>, update <code>method.md</code> &amp; <code>README.md</code>, build template-matched HTML→PDF deck</td>
+        <td>Antigravity (Gemini)<br><em>Allowed / Encouraged:</em> draft <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/exercises/ex10-communication-plan.md"><code>ex10</code></a>, update <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/4-method/method.md"><code>method.md</code></a> &amp; <a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/README.md"><code>README.md</code></a>, build template-matched HTML→PDF deck</td>
         <td>Structure Cover → 1–9 → Appendix A in exact template order, print long alt texts, include CC BY 4.0 compatibility for both datasets, retain privacy placeholders, and export PDF. <em>2 verification passes</em>.</td>
         <td><strong>Verification:</strong> Recomputed <em>Get Out</em> full-precision CPI value in Python; inspected every rendered PDF page against Slide 18 checklist.<br><strong>Outcome: modified</strong> — corrected rounding slip (<code>$5,758,822.14→$5,758,820.78</code>) and verified zero text overflow, consistent repo link, and complete exports.</td>
         <td><a href="https://github.com/JAVED1812116/dataviz-film-budgets/blob/main/ai-conversations/2026-12-31-phase5-present-ex10-pdf.md"><code>2026-12-31-phase5-present-ex10-pdf.md</code></a></td>
