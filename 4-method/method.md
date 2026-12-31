@@ -3,7 +3,7 @@
 > **Course:** Data Visualization 2026/27 · Università di Milano-Bicocca  
 > **Author:** `[Student Name]` (`[Student ID]` · `[University Email]`)  
 > **Repository:** <https://github.com/JAVED1812116/dataviz-film-budgets> *(single link, identical across the final PDF)*  
-> **Current status:** Phase 1 complete (**Setup, Research Questions, Exercise 1, and Find Data**). No cleaning or transformation of raw film data has been performed yet.  
+> **Current status:** Complete through **Phase 5 (Present)** — ready for instructor DRAFT submission (with personal placeholders `[Student Name]`, `[Student ID]`, `[University Email]` kept locally for privacy until upload).  
 > **Last updated:** 2026-12-31
 
 ---
@@ -73,9 +73,9 @@
   - Required attribution string: *The World Bank: Consumer price index (2010 = 100) (FP.CPI.TOTL), World Development Indicators: International Financial Statistics database, International Monetary Fund (IMF).*
 - **Written permission needed:** Not needed.
 
-### Planned Licence Compatibility (Preview for Section 9)
+### Confirmed Licence Compatibility (Section 9)
 
-Both sources permit derivative works (charts and analytical outputs) and redistribution: Wikidata structured data is `CC0 1.0` (no restrictions) and World Bank Open Data is `CC BY 4.0` (requires attribution, allows derivatives, and imposes no ShareAlike restriction). Licensing our final project work under **CC BY 4.0** (with full attribution to both sources and link to the World Bank Terms of Use for Datasets) is planned as fully compatible and will be confirmed in Section 9 of the PDF.
+Both sources permit derivative works (charts, analytical tables, reports) and redistribution: Wikidata structured data is **CC0 1.0** (no restrictions) and World Bank Open Data (`FP.CPI.TOTL`) is **CC BY 4.0** (requires attribution and Terms acknowledgment, allows derivatives, and imposes no ShareAlike restriction). Licensing this project work under **Creative Commons Attribution 4.0 International (CC BY 4.0)** (<https://creativecommons.org/licenses/by/4.0/>) with full attribution to both sources and the World Bank Terms of Use for Datasets URL is fully compatible with both datasets.
 
 ---
 
@@ -144,14 +144,32 @@ curl -sS \
 
 ---
 
-## 6 · Repository structure
+## 6 · End-to-end processing pipeline & repository structure
+
+1. **Clean (`2-transformations/clean.py`):** Reads untouched `1-raw-data/films_raw.csv` (710 rows), parses integer `year` and `film_qid`, resolves 4 multi-value budgets and 2 multi-value box offices using neutral median/midpoint (preserving raw pipe-separated strings and min/max columns), writes pre-removal snapshot `films_v2_parsed.csv` (710 rows), excludes 1 non-feature 12-min short film (`The Lego Movie: 4D - A New Adventure`, `Q27536498`), flags outliers/low-budget/missing-duration records without deleting true values, verifies 0 duplicates, and writes `2-transformations/films_clean.csv` (**709 rows**). Documented in `2-transformations/cleaning-log.md` and `exercises/ex04-cleaning-report.md`.
+2. **Merge (`2-transformations/merge.py`):** Many-to-one left join of `films_clean.csv` (709 rows) with `1-raw-data/us_cpi.csv` (66 rows, `FP.CPI.TOTL`, `2010 = 100`, updated `2026-12-16`) on integer `year` → `2-transformations/films_merged.csv` (**709 rows**, **705 matched** 2000–2024, **4 unmatched** in `2025` kept as `NaN` with no imputation). Converts nominal USD to constant **2024 USD** (`base CPI = 143.857336`). Documented in `exercises/ex06-merge-log.md`.
+3. **Analyze (`3-chart-data/analysis.py`):** Computes scalar headline statistics, Spearman/Pearson correlations, sensitivity checks (excluding `<$100k` budgets and extreme outliers), Mann-Whitney `U` test, budget tiers, multi-label genres (`≥ 30` films), yearly nominal & 2024-USD series, and `wdt:P155` follow-up comparisons → `q1.csv`, `q2.csv`, `q3.csv`, `q4.csv`, `q_summary.csv`.
+4. **Visualize (`3-chart-data/charts_matplotlib.py`, `charts_plotly.py`, `charts_tests.py`):** Generates 6 publication-ready charts across **two tools** (`matplotlib 3.11.0`: `q1_scatter.png`, `q3_budget_2024.png`, `q3_returns.png`; `Plotly 6.7.0` + `kaleido`: `q1_tiers.png`, `q2_genres.png`, `q4_sequels.png`) plus 1 SVG wireframe sketch and 3 dropped test charts in `3-chart-data/tests/`. Audited in `exercises/ex07-tool-tests.md` and `exercises/ex11-accessibility.md` (`check_accessibility.py`).
+5. **Present (`project-work.html` → `project-work.pdf`):** Follows the official `template-project-work-2026-27.pptx` exact sections and order (`Cover` → `1`–`9` → `A · Generative AI Usage`).
+
+### One number followed back (Module 1 reproducibility test)
+
+- **Claim in PDF (Section 6 / Q1):** *Get Out (2017)* achieved a **56.83×** theatrical return multiple on a **$5.76M** constant-2024-USD budget.
+- `1-raw-data/films_raw.csv` (`Q25136235`): `firstReleaseDate = 2017-01-24T00:00:00Z`, `budgetUsdValues = 4500000`, `boxOfficeWorldwideUsdValues = 255745157`.
+- `2-transformations/films_clean.csv`: `year = 2017`, `return_ratio = 255745157 / 4500000 = 56.832257`, `flag_extreme_high_return_gt_50x = True`.
+- `1-raw-data/us_cpi.csv`: `year = 2017`, `cpi_value = 112.411557302307`; `year = 2024`, `cpi_value = 143.857336014607`.
+- `2-transformations/films_merged.csv`: `budget_adj_2024_usd = 4500000 × (143.857336014607 / 112.411557302307) = 5,758,820.78` (**$5.76M**).
+- `3-chart-data/q1.csv` → `3-chart-data/q1_scatter.png` (labelled ochre diamond outlier) → PDF Section 6.
+
+### Repository map
 
 | Path | Contents |
 |---|---|
-| `README.md` | Project overview and navigation map |
+| `README.md` | Project overview, navigation map, licences, and quick reproduction commands |
+| `project-work.pdf` / `project-work.html` | Final presentation matching the official 2026/27 template (Cover → 1–9 → Appendix A) |
 | `1-raw-data/` | Unchanged raw retrieved files and SPARQL query (`films_query.sparql`, `films_raw.csv`, `us_cpi_raw.json`, `us_cpi.csv`) |
-| `2-transformations/` | Cleaning, merge, and analysis scripts *(starts in Phase 2)* |
-| `3-chart-data/` | Final chart-ready datasets *(starts in Phase 3/4)* |
+| `2-transformations/` | `clean.py`, `films_v2_parsed.csv`, `films_clean.csv`, `cleaning-log.md`, `merge.py`, `films_merged.csv` |
+| `3-chart-data/` | `analysis.py`, `q1.csv`–`q4.csv`, `q_summary.csv`, `charts_matplotlib.py`, `charts_plotly.py`, `charts_tests.py`, `check_accessibility.py`, 6 kept PNGs, `tests/`, `notes.md` |
 | `4-method/` | Methodology log (`method.md`) |
-| `exercises/` | Mandatory and optional course exercises (`ex01-statement.md`, …) |
-| `ai-conversations/` | Full exported AI conversations linked from Appendix A |
+| `exercises/` | Mandatory (`ex01`, `ex04`, `ex07`, `ex11`) and optional (`ex06`, `ex08`, `ex10`) evidence files |
+| `ai-conversations/` | Full exported AI conversation logs linked from Appendix A |
